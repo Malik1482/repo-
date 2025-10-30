@@ -1,0 +1,26 @@
+# maintenance-requests/sample-maintenance-request.yaml
+mw_name: "prod-weekly-patch"
+mw_description: "Weekly maintenance window for security patches"
+# AWS schedule: cron(...) or rate(...). For weekly Sunday 03:00 UTC:
+mw_schedule: "cron(0 3 ? * SUN *)"
+mw_duration: 120          # minutes
+mw_cutoff: 30             # minutes before start when no new tasks start
+target:
+  by: "instance_ids"      # "instance_ids" or "tag"
+  instance_ids:
+    - "i-0abcdef1234567890"
+    - "i-0123456789abcdef0"
+  # OR tag:
+  # by: "tag"
+  # tag_key: "Maintenance"
+  # tag_value: "true"
+task:
+  type: "reboot"          # built-in type: reboot | run_command
+  # For run_command type, provide commands list
+  commands:
+    - "sudo yum update -y"
+    - "sudo reboot"
+reason: "weekly-security-updates"
+max_concurrency: "2"
+max_errors: "1"
+priority: 1
