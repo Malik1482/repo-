@@ -1,41 +1,83 @@
 variable "aws_region" {
-  type    = string
+  type        = string
+  default     = "us-east-1"
   description = "AWS region"
-  default = "us-east-1"
+}
+
+variable "mw_name" {
+  type        = string
+  description = "Maintenance window name"
+}
+
+variable "mw_description" {
+  type        = string
+  description = "Description of the maintenance window"
+}
+
+variable "mw_schedule" {
+  type        = string
+  description = "CRON or rate expression for the maintenance window"
+}
+
+variable "mw_duration" {
+  type        = number
+  description = "Duration of maintenance window in minutes"
+}
+
+variable "mw_cutoff" {
+  type        = number
+  description = "Cutoff time in minutes before window end"
+}
+
+variable "target_tag_key" {
+  type        = string
+  description = "Tag key for identifying target instances"
+}
+
+variable "target_tag_value" {
+  type        = list(string)
+  description = "Tag values for identifying target instances"
+}
+
+variable "task_type" {
+  type        = string
+  default     = "reboot"
+  description = "Type of task to perform (reboot or run_command)"
+}
+
+variable "commands" {
+  type        = list(string)
+  default     = []
+  description = "List of commands if task_type is run_command"
+}
+
+variable "reason" {
+  type        = string
+  description = "Reason for maintenance task"
+}
+
+variable "max_concurrency" {
+  type        = string
+  default     = "2"
+}
+
+variable "max_errors" {
+  type        = string
+  default     = "1"
+}
+
+variable "priority" {
+  type        = number
+  default     = 1
 }
 
 variable "environment" {
-  type = string
-  default = "production"
+  type        = string
+  description = "Deployment environment (e.g., dev, staging, prod)"
+  default     = "dev"
 }
 
-variable "tfstate_bucket" {
-  type = string
-  description = "S3 bucket for terraform state"
+variable "service_role_arn" {
+  type        = string
+  description = "IAM role ARN used by SSM Maintenance Window to run tasks"
 }
-
-variable "tfstate_lock_table" {
-  type = string
-  description = "DynamoDB table for state locking"
-}
-
-variable "mw_name" { type = string }
-variable "mw_description" { type = string }
-variable "mw_schedule" { type = string }
-variable "mw_duration" { type = number }
-variable "mw_cutoff" { type = number }
-
-variable "instance_ids" { type = list(string) default = [] }
-variable "target_tag_key" { type = string default = "" }
-variable "target_tag_value" { type = string default = "" }
-
-variable "task_type" { type = string default = "reboot" }
-variable "commands" { type = list(string) default = [] }
-variable "reason" { type = string default = "" }
-
-variable "max_concurrency" { type = string default = "1" }
-variable "max_errors" { type = string default = "1" }
-variable "priority" { type = number default = 1 }
-
-# Optional: tags
-variable "common_tags" { type = map(string) default = {} }
